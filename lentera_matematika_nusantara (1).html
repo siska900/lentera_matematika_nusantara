@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lentera Matematika Nusantara — SMA Kelas X</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- KaTeX untuk rendering persamaan matematika yang rapi -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <!-- Google Fonts: Playfair Display (Serif) & Plus Jakarta Sans (Sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#143d2b',
+            emeraldMid: '#1e4d38',
+            emeraldSoft: '#2d6a4f',
+            parchment: '#f7f4eb',
+            parchmentCard: '#fdfcf8',
+            parchmentAlt: '#efe9d8',
+            goldWarm: '#c49a45',
+            goldBright: '#d4af37',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --base-font-size: 16px;
+    }
+    html {
+      font-size: var(--base-font-size);
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #f7f4eb;
+      color: #1c2420;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Mode Kontras Tinggi (Fitur Inklusi) */
+    body.high-contrast {
+      background-color: #0d1310 !important;
+      color: #ffffff !important;
+    }
+    body.high-contrast .card-surface {
+      background-color: #17211c !important;
+      color: #ffffff !important;
+      border-color: #d4af37 !important;
+    }
+    body.high-contrast .text-muted {
+      color: #e5e7eb !important;
+    }
+
+    /* Ornamen sudut halus bergaya Nusantara */
+    .corner-ornament {
+      position: relative;
+    }
+    .corner-ornament::before,
+    .corner-ornament::after {
+      content: '';
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-color: #c49a45;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+    .corner-ornament::before {
+      top: 10px;
+      left: 10px;
+      border-top: 2px solid #c49a45;
+      border-left: 2px solid #c49a45;
+      border-top-left-radius: 6px;
+    }
+    .corner-ornament::after {
+      bottom: 10px;
+      right: 10px;
+      border-bottom: 2px solid #c49a45;
+      border-right: 2px solid #c49a45;
+      border-bottom-right-radius: 6px;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c49a45;
+      border-radius: 9999px;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #certificate-print-area, #certificate-print-area * { visibility: visible; }
+      #certificate-print-area {
+        position: fixed;
+        inset: 0;
+        margin: 0;
+        padding: 32px;
+        width: 100%;
+        height: auto;
+        background: #fdfcf8 !important;
+        box-shadow: none !important;
+        border: 8px double #c49a45 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row">
+
+  <!-- Toast Notifikasi -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Header Mobile -->
+  <header class="lg:hidden bg-emeraldDeep text-parchmentCard px-4 py-3 flex items-center justify-between sticky top-0 z-40 shadow-md no-print">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-full bg-goldWarm/20 border border-goldBright flex items-center justify-center text-goldBright font-serif font-bold text-lg">
+        L
+      </div>
+      <div>
+        <h1 class="font-serif font-bold text-sm leading-tight text-goldBright">Lentera Matematika</h1>
+        <p class="text-[11px] text-parchment/80">Nusantara • Kelas X</p>
+      </div>
+    </div>
+    <button onclick="toggleMobileDrawer()" class="p-2 rounded-lg bg-emeraldMid hover:bg-emeraldSoft transition" aria-label="Buka Menu">
+      <svg class="w-6 h-6 text-goldBright" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </header>
+
+  <div id="mobile-overlay" onclick="toggleMobileDrawer()" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"></div>
+
+  <!-- Sidebar Navigasi -->
+  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 h-screen w-72 bg-emeraldDeep text-parchmentCard z-50 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 shadow-xl no-print">
+    <div class="p-5 border-b border-goldWarm/30 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-goldWarm/20 border border-goldBright flex items-center justify-center text-goldBright shadow-inner">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 2v2m0 16v2M7 6h10l1 10H6L7 6zm2 0a3 3 0 016 0M9 19h6"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-serif font-bold text-base text-goldBright leading-tight">Lentera Matematika</h1>
+          <p class="text-[11px] tracking-wider uppercase text-parchment/80">Nusantara • UNISSULA</p>
+        </div>
+      </div>
+      <button onclick="toggleMobileDrawer()" class="lg:hidden p-1.5 rounded-lg hover:bg-emeraldMid">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="px-5 py-3 bg-emeraldMid/60 border-b border-goldWarm/20">
+      <div class="flex justify-between items-center text-xs mb-1.5">
+        <span class="text-parchment/90 font-medium">Progres Belajarmu</span>
+        <span id="sidebar-progress-text" class="font-bold text-goldBright">0%</span>
+      </div>
+      <div class="w-full h-2 bg-emeraldDeep rounded-full overflow-hidden border border-goldWarm/30">
+        <div id="sidebar-progress-bar" class="h-full bg-goldBright transition-all duration-500" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto py-3 px-3 space-y-1 text-sm" id="nav-menu"></nav>
+
+    <div class="p-3 border-t border-goldWarm/30 bg-emeraldDeep">
+      <button onclick="navigate('guru')" id="btn-nav-guru" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-goldWarm text-emeraldDeep font-bold text-sm hover:bg-goldBright transition shadow">
+        <span>⚙️</span>
+        <span>Dashboard Guru</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Konten Utama -->
+  <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full">
+    <div id="app-content" class="fade-in pb-16"></div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'lentera_matematika_nusantara_v2';
+
+    const DEFAULT_DATA = {
+      identitas: {
+        namaMedia: 'Lentera Matematika Nusantara',
+        slogan: 'Belajar Matematika melalui Budaya, Teknologi, Kreativitas, dan Nilai Kehidupan',
+        subSlogan: 'Menyalakan Pengetahuan, Menghidupkan Budaya.',
+        namaGuru: 'Siska Akmaliah (34202400041)',
+        institusi: 'Pendidikan Matematika — UNISSULA',
+        mapel: 'Matematika',
+        kelasFase: 'SMA Kelas X / Fase E',
+        tujuanUmum: [
+          'Memahami konsep dasar 6 materi Matematika Kelas X melalui pendekatan kontekstual, visual, dan sistematis.',
+          'Menemukan keterkaitan konsep matematika dengan kekayaan budaya Nusantara (Etnomatematika).',
+          'Mengintegrasikan pendekatan STEAM dan nilai kehidupan (Birrul Walidain, Taqdimul Awlad, Khaira Ummah).',
+          'Melatih kemampuan berpikir kritis, kreativitas, dan pemecahan masalah melalui proyek dan kuis.'
+        ]
+      },
+      materi: [
+        {
+          id: 'eksponen',
+          nomor: '01',
+          judul: 'Eksponen & Logaritma',
+          ikon: '🌿',
+          ringkasan: 'Mempelajari bentuk perpangkatan, sifat-sifat eksponen, dan konsep logaritma dalam pertumbuhan.',
+          tujuan: 'Siswa mampu menjelaskan sifat-sifat eksponen dan logaritma serta menerapkannya pada masalah pertumbuhan dan peluruhan.',
+          eksplorasi: 'Pernahkah kamu memperhatikan pola tenun atau penyebaran bibit padi di sawah terasering? Jika 1 rumpun padi berkembang menjadi 2 rumpun tiap musim tanam, berapa banyak rumpun pada musim ke-5? Pola perkalian berulang inilah pintu masuk menuju Eksponen!',
+          pemantik: 'Coba geser slider basis dan pangkat di bawah ini. Apa yang terjadi jika pangkatnya bernilai 0? Mengapa hasilnya selalu 1?',
+          etnoKaitan: 'Pertumbuhan rumpun padi di sawah terasering dan percabangan motif batik Nusantara menggambarkan laju penggandaan berbasis eksponen.',
+          pengertianHtml: `
+            <p><strong>Eksponen</strong> adalah bentuk perkalian berulang dari suatu bilangan pokok (basis) $a$ sebanyak $n$ kali, ditulis $a^n$. <strong>Logaritma</strong> adalah operasi kebalikan (invers) dari eksponen untuk mencari besar pangkat: ${'\\(\\log_a b = c \\iff a^c = b\\)'} (dengan $a > 0, a \\neq 1, b > 0$).</p>
+            <div class="overflow-x-auto mt-3">
+              <table class="w-full text-xs border-collapse border border-goldWarm/40 bg-white rounded-xl overflow-hidden">
+                <thead class="bg-emeraldDeep text-goldBright">
+                  <tr><th class="p-2.5 text-left">Sifat / Aturan</th><th class="p-2.5 text-left">Rumus</th><th class="p-2.5 text-left">Makna Sederhana</th></tr>
+                </thead>
+                <tbody class="divide-y divide-goldWarm/20">
+                  <tr><td class="p-2.5 font-semibold">Perkalian</td><td class="p-2.5 font-mono">$a^m \\cdot a^n = a^{m+n}$</td><td class="p-2.5">Basis sama → pangkat dijumlah</td></tr>
+                  <tr><td class="p-2.5 font-semibold">Pembagian</td><td class="p-2.5 font-mono">$a^m : a^n = a^{m-n}$</td><td class="p-2.5">Basis sama → pangkat dikurang</td></tr>
+                  <tr><td class="p-2.5 font-semibold">Pangkat Nol</td><td class="p-2.5 font-mono">$a^0 = 1$ ($a \\neq 0$)</td><td class="p-2.5">Setiap bilangan tak nol pangkat 0 bernilai 1</td></tr>
+                  <tr><td class="p-2.5 font-semibold">Pangkat Negatif</td><td class="p-2.5 font-mono">$a^{-n} = \\frac{1}{a^n}$</td><td class="p-2.5">Mengubah pangkat negatif menjadi pecahan</td></tr>
+                  <tr><td class="p-2.5 font-semibold">Pangkat Dipangkatkan</td><td class="p-2.5 font-mono">$(a^m)^n = a^{m \\cdot n}$</td><td class="p-2.5">Mengalikan pangkat luar dan dalam</td></tr>
+                  <tr><td class="p-2.5 font-semibold">Logaritma Kali</td><td class="p-2.5 font-mono">${'\\(\\log_a(x \\cdot y) = \\log_a x + \\log_a y\\)'}</td><td class="p-2.5">Berlaku untuk $a > 0$, $a \neq 1$, $x > 0$, dan $y > 0$</td></tr>
+                  <tr><td class="p-2.5 font-semibold">Logaritma Pangkat</td><td class="p-2.5 font-mono">${'\\(\\log_a(x^n) = n \\cdot \\log_a x\\)'}</td><td class="p-2.5">Berlaku untuk $a > 0$, $a \neq 1$, dan $x > 0$</td></tr>
+                </tbody>
+              </table>
+            </div>
+          `,
+          rumus: '$a^n = b \\iff \\log_a b = n$',
+          rumusRingkas: '$a^m \\cdot a^n = a^{m+n}$  |  $a^c = b \\iff \\log_a b = c$  |  $\\log_a(x \\cdot y) = \\log_a x + \\log_a y$',
+          videoId: 'lScgN1qnirY',
+          videoTitle: 'Eksponen dan Logaritma Bagian 1 - Definisi dan Sifat-sifat Eksponen (Kelas X Kurikulum Merdeka)',
+          videoChannel: 'm4th-lab',
+          videoUrl: 'https://www.youtube.com/embed/lScgN1qnirY',
+          contohList: [
+            {
+              label: 'Contoh 1 — Dasar',
+              soal: 'Sederhanakan bentuk eksponen berikut: $(2^3 \\times 2^5) : 2^4$',
+              pembahasan: 'Langkah 1: Gunakan sifat perkalian $a^m \\cdot a^n = a^{m+n}$\n$2^3 \\times 2^5 = 2^{3+5} = 2^8$.\n\nLangkah 2: Gunakan sifat pembagian $a^m : a^n = a^{m-n}$\n$2^8 : 2^4 = 2^{8-4} = 2^4$.\n\nLangkah 3: Hitung nilainya\n$2^4 = 16$.'
+            },
+            {
+              label: 'Contoh 2 — Kontekstual Nusantara',
+              soal: 'Sebuah motif batik memiliki pola cabang yang selalu membelah menjadi 2 setiap langkah. Jika awal terdapat 1 cabang utama, berapa banyak cabang pada langkah ke-6?',
+              pembahasan: 'Diketahui awal $= 1$, rasio pembelahan $= 2$, langkah $= 6$.\nJumlah cabang $= 1 \\times 2^6 = 64$ cabang.'
+            }
+          ],
+          lkpdPertanyaan: 'Jika 1 biji jagung ditanam dan menghasilkan 3 tunas, lalu tiap tunas menghasilkan 3 tunas lagi setiap bulannya. Berapakah jumlah tunas pada bulan ke-4? Tuliskan langkah perhitunganmu.',
+          kuis: {
+            soal: 'Nilai dari $2^3 \\times 2^2$ adalah...',
+            opsi: ['$16$', '$32$', '$64$', '$128$'],
+            kunci: 1,
+            pembahasan: 'Berdasarkan sifat eksponen $a^m \\cdot a^n = a^{m+n}$, maka $2^3 \\times 2^2 = 2^5 = 32$.'
+          },
+          refleksi: 'Bagaimana konsep perpangkatan membantumu memahami fenomena pertumbuhan di sekitar kita?'
+        },
+        {
+          id: 'kuadrat',
+          nomor: '02',
+          judul: 'Fungsi Kuadrat',
+          ikon: '🏛️',
+          ringkasan: 'Mempelajari bentuk fungsi kuadrat, grafik parabola, titik puncak, dan penerapannya.',
+          tujuan: 'Siswa mampu menentukan karakteristik grafik fungsi kuadrat (arah bukaan, sumbu simetri, titik puncak) dan menerapkannya.',
+          eksplorasi: 'Amati lengkungan atap Rumah Gadang di Sumatera Barat atau lintasan bola yang ditendang di lapangan. Lengkungan indah tersebut membentuk kurva simetris yang disebut Parabola.',
+          pemantik: 'Geser nilai a dari positif ke negatif pada grafik parabola di bawah. Kapan parabola terbuka ke atas, dan kapan terbuka ke bawah?',
+          etnoKaitan: 'Lengkungan atap tradisional dan jembatan Nusantara memanfaatkan sifat simetri parabola untuk menyalurkan beban secara merata.',
+          pengertianHtml: `
+            <p><strong>Fungsi kuadrat</strong> adalah fungsi dengan bentuk umum $f(x) = ax^2 + bx + c$ ($a \\neq 0$). Grafiknya berupa parabola yang memiliki sumbu simetri $x_p = -\\frac{b}{2a}$, nilai ekstrem $y_p = f(x_p) = -\\frac{D}{4a}$, dan diskriminan $D = b^2 - 4ac$.</p>
+            <div class="overflow-x-auto mt-3">
+              <table class="w-full text-xs border-collapse border border-goldWarm/40 bg-white rounded-xl overflow-hidden">
+                <thead class="bg-emeraldDeep text-goldBright">
+                  <tr><th class="p-2.5 text-left">Komponen</th><th class="p-2.5 text-left">Rumus / Kondisi</th><th class="p-2.5 text-left">Informasi Grafik</th></tr>
+                </thead>
+                <tbody class="divide-y divide-goldWarm/20">
+                  <tr><td class="p-2.5 font-semibold">Arah Bukaan</td><td class="p-2.5 font-mono">$a > 0$ / $a < 0$</td><td class="p-2.5">$a > 0$ ke atas (minimum), $a < 0$ ke bawah (maksimum)</td></tr>
+                  <tr><td class="p-2.5 font-semibold">Sumbu Simetri</td><td class="p-2.5 font-mono">$x_p = -\\frac{b}{2a}$</td><td class="p-2.5">Garis vertikal yang membagi parabola simetris</td></tr>
+                  <tr><td class="p-2.5 font-semibold">Titik Puncak</td><td class="p-2.5 font-mono">$(x_p, y_p)$</td><td class="p-2.5">Titik balik tertinggi atau terendah kurva</td></tr>
+                  <tr><td class="p-2.5 font-semibold">Diskriminan</td><td class="p-2.5 font-mono">$D = b^2 - 4ac$</td><td class="p-2.5">$D > 0$ (2 titik potong), $D = 0$ (1 titik), $D < 0$ (tidak memotong)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          `,
+          rumus: '$f(x) = ax^2 + bx + c$, $x_p = -\\frac{b}{2a}$',
+          rumusRingkas: '$f(x) = ax^2 + bx + c$  |  $x_p = -\\frac{b}{2a}$  |  $D = b^2 - 4ac$',
+          videoId: 'IwFQPIdqqqQ',
+          videoTitle: 'Fungsi Kuadrat Bagian 1 - Matematika Wajib Kelas X m4thlab',
+          videoChannel: 'm4th-lab',
+          videoUrl: 'https://www.youtube.com/embed/IwFQPIdqqqQ',
+          contohList: [
+            {
+              label: 'Contoh 1 — Dasar',
+              soal: 'Tentukan sumbu simetri dan titik puncak dari fungsi kuadrat $f(x) = x^2 - 6x + 8$.',
+              pembahasan: '$a = 1, b = -6, c = 8$.\n$x_p = -\\frac{-6}{2(1)} = 3$.\n$y_p = f(3) = 3^2 - 6(3) + 8 = -1$.\nTitik puncak $= (3, -1)$.'
+            },
+            {
+              label: 'Contoh 2 — Kontekstual Nusantara',
+              soal: 'Lengkungan gerbang taman budaya dimodelkan dengan $h(x) = -x^2 + 4x$ (meter). Berapakah tinggi maksimum gerbang tersebut?',
+              pembahasan: '$a = -1, b = 4$.\n$x_p = -\\frac{4}{2(-1)} = 2$.\n$h(2) = -(2)^2 + 4(2) = 4$ meter.'
+            }
+          ],
+          lkpdPertanyaan: 'Rancanglah sketsa lengkungan sederhana dengan fungsi f(x) = -x^2 + 4x. Apakah kurva terbuka ke atas atau ke bawah? Berapa nilai titik puncaknya?',
+          kuis: {
+            soal: 'Persamaan sumbu simetri dari grafik fungsi $f(x) = x^2 + 4x - 5$ adalah...',
+            opsi: ['$x = -2$', '$x = 2$', '$x = -4$', '$x = 4$'],
+            kunci: 0,
+            pembahasan: '$x_p = -\\frac{b}{2a} = -\\frac{4}{2(1)} = -2$.'
+          },
+          refleksi: 'Di mana lagi kamu menemukan bentuk parabola pada bangunan atau benda di sekitarmu?'
+        },
+        {
+          id: 'trigonometri',
+          nomor: '03',
+          judul: 'Trigonometri',
+          ikon: '⛵',
+          ringkasan: 'Mempelajari perbandingan trigonometri dan penerapannya dalam pengukuran sudut serta jarak.',
+          tujuan: 'Siswa mampu menggunakan perbandingan sinus, cosinus, dan tangen untuk menyelesaikan masalah segitiga siku-siku.',
+          eksplorasi: 'Pelaut Nusantara dengan kapal Pinisi mengarungi lautan menggunakan bintang, arah angin, dan sudut layar. Saat layar dibentangkan pada sudut tertentu terhadap tiang, tercipta segitiga siku-siku yang dapat diukur dengan Trigonometri.',
+          pemantik: 'Ubah sudut elevasi θ pada segitiga siku-siku di bawah ini. Saat sudut semakin besar, sisi mana yang semakin panjang?',
+          etnoKaitan: 'Navigasi pelayaran Pinisi dan pengukuran kemiringan atap/tangga memanfaatkan perbandingan sudut pada segitiga siku-siku.',
+          pengertianHtml: `
+            <p><strong>Trigonometri</strong> menghubungkan besar sudut lancip $\\theta$ dengan perbandingan panjang sisi segitiga siku-siku: <strong>Depan</strong> ($De$), <strong>Samping</strong> ($Sa$), dan <strong>Miring</strong> ($Mi$).</p>
+            <div class="overflow-x-auto mt-3">
+              <table class="w-full text-xs border-collapse border border-goldWarm/40 bg-white rounded-xl overflow-hidden">
+                <thead class="bg-emeraldDeep text-goldBright">
+                  <tr><th class="p-2.5 text-left">Perbandingan</th><th class="p-2.5 text-left">Rumus</th><th class="p-2.5 text-left">Sudut $30^\\circ$</th><th class="p-2.5 text-left">Sudut $45^\\circ$</th><th class="p-2.5 text-left">Sudut $60^\\circ$</th></tr>
+                </thead>
+                <tbody class="divide-y divide-goldWarm/20">
+                  <tr><td class="p-2.5 font-semibold">Sinus ($\\sin\\theta$)</td><td class="p-2.5 font-mono">$\\frac{De}{Mi}$</td><td class="p-2.5">$\\frac{1}{2}$</td><td class="p-2.5">$\\frac{1}{2}\\sqrt{2}$</td><td class="p-2.5">$\\frac{1}{2}\\sqrt{3}$</td></tr>
+                  <tr><td class="p-2.5 font-semibold">Cosinus ($\\cos\\theta$)</td><td class="p-2.5 font-mono">$\\frac{Sa}{Mi}$</td><td class="p-2.5">$\\frac{1}{2}\\sqrt{3}$</td><td class="p-2.5">$\\frac{1}{2}\\sqrt{2}$</td><td class="p-2.5">$\\frac{1}{2}$</td></tr>
+                  <tr><td class="p-2.5 font-semibold">Tangen ($\\tan\\theta$)</td><td class="p-2.5 font-mono">$\\frac{De}{Sa}$</td><td class="p-2.5">$\\frac{1}{3}\\sqrt{3}$</td><td class="p-2.5">$1$</td><td class="p-2.5">$\\sqrt{3}$</td></tr>
+                </tbody>
+              </table>
+            </div>
+          `,
+          rumus: '$\\sin\\theta = \\frac{De}{Mi}$, $\\cos\\theta = \\frac{Sa}{Mi}$, $\\tan\\theta = \\frac{De}{Sa}$',
+          rumusRingkas: '$\\sin\\theta = \\frac{De}{Mi}$  |  $\\cos\\theta = \\frac{Sa}{Mi}$  |  $\\tan\\theta = \\frac{De}{Sa} = \\frac{\\sin\\theta}{\\cos\\theta}$',
+          videoId: '2iTbfPEMCeo',
+          videoTitle: 'Perbandingan Trigonometri Pada Segitiga Siku-siku - Matematika Wajib Kelas X',
+          videoChannel: 'm4th-lab',
+          videoUrl: 'https://www.youtube.com/embed/2iTbfPEMCeo',
+          contohList: [
+            {
+              label: 'Contoh 1 — Dasar',
+              soal: 'Pada segitiga siku-siku dengan $De = 3\\text{ cm}$ dan $Sa = 4\\text{ cm}$, tentukan $\\sin\\theta$, $\\cos\\theta$, dan $\\tan\\theta$.',
+              pembahasan: '$Mi = \\sqrt{3^2 + 4^2} = 5\\text{ cm}$.\n$\\sin\\theta = \\frac{3}{5}$, $\\cos\\theta = \\frac{4}{5}$, $\\tan\\theta = \\frac{3}{4}$.'
+            },
+            {
+              label: 'Contoh 2 — Kontekstual Nusantara',
+              soal: 'Seorang siswa berdiri $10\\text{ m}$ dari kaki tiang bendera dengan sudut elevasi $45^\\circ$. Hitung tinggi tiang di atas tinggi mata siswa!',
+              pembahasan: '$\\tan 45^\\circ = \\frac{t}{10} \\Rightarrow 1 = \\frac{t}{10} \\Rightarrow t = 10\\text{ m}$.'
+            }
+          ],
+          lkpdPertanyaan: 'Sebuah tali layar Pinisi diikat ke geladak berjarak 4 m dari kaki tiang dengan sudut elevasi 60°. Jika tan 60° ≈ 1,73, hitung perkiraan tinggi tiang tersebut!',
+          kuis: {
+            soal: 'Nilai dari $\\sin 30^\\circ$ adalah...',
+            opsi: ['$0$', '$\\frac{1}{2}$', '$\\frac{1}{2}\\sqrt{2}$', '$\\frac{1}{2}\\sqrt{3}$'],
+            kunci: 1,
+            pembahasan: 'Pada sudut istimewa trigonometri, nilai $\\sin 30^\\circ = \\frac{1}{2}$.'
+          },
+          refleksi: 'Mengapa perbandingan trigonometri sangat membantu dalam navigasi dan pengukuran tinggi?'
+        },
+        {
+          id: 'statistika',
+          nomor: '04',
+          judul: 'Statistika',
+          ikon: '📊',
+          ringkasan: 'Mempelajari pengumpulan, penyajian, dan analisis data ukuran pemusatan.',
+          tujuan: 'Siswa mampu menghitung dan menafsirkan mean (rata-rata), median (nilai tengah), dan modus dari sekumpulan data.',
+          eksplorasi: 'Di pasar tradisional Nusantara, pedagang mencatat penjualan beras atau sayur setiap hari. Dengan Statistika, mereka tahu barang mana yang paling laris (Modus) dan berapa rata-rata pendapatan harian (Mean).',
+          pemantik: 'Masukkan sekumpulan angka acak pada kalkulator di bawah. Apa yang terjadi pada nilai Mean jika kamu menambahkan satu angka yang sangat besar?',
+          etnoKaitan: 'Pencatatan hasil panen desa dan transaksi pasar tradisional menjadi dasar pengambilan keputusan berbasis data.',
+          pengertianHtml: `
+            <p><strong>Statistika</strong> membantu meringkas kumpulan data menjadi nilai yang mewakili (ukuran pemusatan) serta melihat rentang variasi data (ukuran penyebaran).</p>
+            <ul class="list-disc pl-5 mt-2 space-y-1.5 text-xs sm:text-sm">
+              <li><strong>Mean ($\\bar{x}$):</strong> $\\bar{x} = \\frac{\\sum x_i}{n}$ — sensitif terhadap nilai ekstrem (pencilan).</li>
+              <li><strong>Median:</strong> nilai tengah setelah data diurutkan dari terkecil ke terbesar.</li>
+              <li><strong>Modus:</strong> nilai yang paling sering muncul (frekuensi terbesar).</li>
+              <li><strong>Jangkauan:</strong> $R = x_{\\text{maks}} - x_{\\text{min}}$.</li>
+            </ul>
+          `,
+          rumus: '$\\bar{x} = \\frac{\\sum x_i}{n}$',
+          rumusRingkas: '$\\bar{x} = \\frac{\\sum x_i}{n}$  |  Median $=$ nilai tengah terurut  |  $R = x_{\\text{maks}} - x_{\\text{min}}$',
+          videoId: 'zT4Pk6m0KtQ',
+          videoTitle: 'Statistika Bagian 1 - Mengenal Unsur-unsur serta Cara Penyajian Data Tabel Distribusi Frekuensi',
+          videoChannel: 'm4th-lab',
+          videoUrl: 'https://www.youtube.com/embed/zT4Pk6m0KtQ',
+          contohList: [
+            {
+              label: 'Contoh 1 — Dasar',
+              soal: 'Tentukan Mean, Median, dan Modus dari data: $4, 8, 6, 8, 5, 11$.',
+              pembahasan: 'Urutkan: $4, 5, 6, 8, 8, 11$.\n$\\bar{x} = \\frac{42}{6} = 7$.\nMedian $= \\frac{6+8}{2} = 7$.\nModus $= 8$.'
+            },
+            {
+              label: 'Contoh 2 — Kontekstual Nusantara',
+              soal: 'Hasil panen padi (kuintal) selama 5 hari: $4, 6, 5, 6, 9$. Tentukan mean dan modusnya!',
+              pembahasan: '$\\bar{x} = \\frac{30}{5} = 6$ kuintal. Modus $= 6$ kuintal.'
+            }
+          ],
+          lkpdPertanyaan: 'Catat 5 nilai ulangan harian atau jam belajar temanmu dalam seminggu. Hitunglah Mean, Median, dan Modusnya di kolom ini!',
+          kuis: {
+            soal: 'Diketahui data: $5, 7, 8, 6, 9$. Median dari data tersebut adalah...',
+            opsi: ['$6$', '$7$', '$8$', '$9$'],
+            kunci: 1,
+            pembahasan: 'Data terurut: $5, 6, 7, 8, 9 \\rightarrow$ nilai tengah adalah $7$.'
+          },
+          refleksi: 'Bagaimana cara penyajian data yang baik agar mudah dipahami oleh masyarakat?'
+        },
+        {
+          id: 'barisan',
+          nomor: '05',
+          judul: 'Barisan & Deret',
+          ikon: '🧵',
+          ringkasan: 'Mempelajari pola bilangan, barisan aritmetika, geometri, dan jumlah suku deret.',
+          tujuan: 'Siswa mampu menentukan suku ke-n dan jumlah n suku pertama pada barisan dan deret aritmetika.',
+          eksplorasi: 'Perhatikan susunan benang pada kain tenun tradisional atau deretan anak tangga candi. Keteraturan penambahan atau pengurangan yang tetap membentuk Barisan Aritmetika.',
+          pemantik: 'Gunakan kalkulator barisan aritmetika di bawah ini. Jika beda (b) kamu ubah menjadi negatif, apa yang terjadi pada pola bilangannya?',
+          etnoKaitan: 'Susunan undakan candi, anyaman bambu, dan pola motif kain tradisional sarat dengan keteraturan barisan bilangan.',
+          pengertianHtml: `
+            <p><strong>Barisan</strong> adalah urutan bilangan berpola, sedangkan <strong>Deret</strong> adalah jumlah dari suku-suku barisan tersebut.</p>
+            <div class="grid sm:grid-cols-2 gap-3 mt-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-white border border-goldWarm/40">
+                <p class="font-bold text-emeraldDeep mb-1">Barisan & Deret Aritmetika</p>
+                <p class="font-mono">$U_n = a + (n-1)b$</p>
+                <p class="font-mono mt-1">$S_n = \\frac{n}{2}\\big(2a + (n-1)b\\big)$</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white border border-goldWarm/40">
+                <p class="font-bold text-emeraldDeep mb-1">Barisan & Deret Geometri</p>
+                <p class="font-mono">$U_n = a \\cdot r^{n-1}$</p>
+                <p class="font-mono mt-1">$S_n = \\frac{a(r^n - 1)}{r - 1}$ ($r \\neq 1$)</p>
+              </div>
+            </div>
+          `,
+          rumus: '$U_n = a + (n-1)b$',
+          rumusRingkas: 'Aritmetika: $U_n = a + (n-1)b$, $S_n = \\frac{n}{2}(a + U_n)$  |  Geometri: $U_n = a \\cdot r^{n-1}$',
+          videoId: 'sBcdhSudHw8',
+          videoTitle: 'Barisan dan Deret Part 1 - Barisan Aritmetika (Fase E Kelas X Kurikulum Merdeka)',
+          videoChannel: 'm4th-lab',
+          videoUrl: 'https://www.youtube.com/embed/sBcdhSudHw8',
+          contohList: [
+            {
+              label: 'Contoh 1 — Dasar',
+              soal: 'Tentukan suku ke-12 dan jumlah 12 suku pertama dari barisan $3, 7, 11, 15, \\dots$',
+              pembahasan: '$a = 3, b = 4$.\n$U_{12} = 3 + 11(4) = 47$.\n$S_{12} = \\frac{12}{2}(3 + 47) = 300$.'
+            },
+            {
+              label: 'Contoh 2 — Kontekstual Nusantara',
+              soal: 'Baris pertama tempat duduk di pendopo berisi $10$ kursi, tiap baris bertambah $2$ kursi. Berapa kursi di baris ke-8?',
+              pembahasan: '$U_8 = 10 + 7(2) = 24$ kursi.'
+            }
+          ],
+          lkpdPertanyaan: 'Jika seorang perajin batik menyelesaikan 3 lembar kain di minggu pertama, dan bertambah 2 lembar tiap minggu berikutnya. Berapa total lembar kain yang selesai sampai minggu ke-5?',
+          kuis: {
+            soal: 'Suku ke-10 dari barisan aritmetika $2, 5, 8, 11, \\dots$ adalah...',
+            opsi: ['$26$', '$27$', '$29$', '$32$'],
+            kunci: 2,
+            pembahasan: '$a = 2, b = 3$. $U_{10} = 2 + 9(3) = 29$.'
+          },
+          refleksi: 'Pola bilangan apa saja yang sering kamu jumpai dalam kehidupan sehari-hari?'
+        },
+        {
+          id: 'spldv',
+          nomor: '06',
+          judul: 'SPLDV',
+          ikon: '🧺',
+          ringkasan: 'Mempelajari hubungan dua persamaan linear dan cara menentukan penyelesaiannya.',
+          tujuan: 'Siswa mampu memodelkan masalah kontekstual ke dalam SPLDV dan menyelesaikannya dengan metode eliminasi atau substitusi.',
+          eksplorasi: 'Di pasar tradisional, Sari membeli 2 kg beras dan 1 kg gula seharga Rp45.000. Budi membeli 1 kg beras dan 1 kg gula seharga Rp30.000. Bisakah kamu menebak harga 1 kg beras?',
+          pemantik: 'Coba ubah harga beras dan gula pada simulasi pasar di bawah ini, lalu lihat bagaimana sistem dua persamaan membentuk total harga yang tepat.',
+          etnoKaitan: 'Transaksi jual beli paket bahan pokok di pasar rakyat memodelkan sistem persamaan linear dua variabel secara langsung.',
+          pengertianHtml: `
+            <p><strong>SPLDV</strong> terdiri dari dua persamaan linear dengan dua variabel ($x$ dan $y$), misalnya $a_1x + b_1y = c_1$ dan $a_2x + b_2y = c_2$. Solusinya adalah pasangan $(x, y)$ yang memenuhi keduanya.</p>
+            <ul class="list-disc pl-5 mt-2 space-y-1.5 text-xs sm:text-sm">
+              <li><strong>Eliminasi:</strong> menyamakan koefisien salah satu variabel lalu menjumlahkan/mengurangkan persamaan.</li>
+              <li><strong>Substitusi:</strong> menyatakan satu variabel dalam variabel lain lalu menggantikannya.</li>
+              <li><strong>Campuran:</strong> menggabungkan eliminasi dan substitusi agar lebih cepat.</li>
+            </ul>
+          `,
+          rumus: '$a_1x + b_1y = c_1$, $a_2x + b_2y = c_2$',
+          rumusRingkas: '$a_1x + b_1y = c_1$  dan  $a_2x + b_2y = c_2$  |  Eliminasi • Substitusi • Campuran',
+          videoId: 'QNigb4Art5Y',
+          videoTitle: 'Sistem persamaan linear dua variabel (SPLDV) Metode subtitusi, Eliminasi dan Campuran',
+          videoChannel: 'Matematika Hebat',
+          videoUrl: 'https://www.youtube.com/embed/QNigb4Art5Y',
+          contohList: [
+            {
+              label: 'Contoh 1 — Dasar',
+              soal: 'Tentukan nilai $x$ dan $y$ dari sistem persamaan: $x + y = 7$ dan $x - y = 1$.',
+              pembahasan: 'Jumlahkan kedua persamaan: $2x = 8 \\Rightarrow x = 4$.\nSubstitusi ke $x + y = 7 \\Rightarrow y = 3$. Jadi $(4, 3)$.'
+            },
+            {
+              label: 'Contoh 2 — Kontekstual Nusantara',
+              soal: 'Sari membeli 2 kg beras dan 1 kg gula Rp45.000; Budi membeli 1 kg beras dan 1 kg gula Rp30.000. Tentukan harga 1 kg beras!',
+              pembahasan: '$(2x + y) - (x + y) = 45.000 - 30.000 \\Rightarrow x = \\text{Rp15.000}$.'
+            }
+          ],
+          lkpdPertanyaan: 'Dari contoh Sari dan Budi (2x + y = 45.000 dan x + y = 30.000), berapakah harga 1 kg beras (x) dan 1 kg gula (y)? Tuliskan caramu!',
+          kuis: {
+            soal: 'Himpunan penyelesaian dari $2x + y = 10$ dan $x = 3$ adalah...',
+            opsi: ['$(3, 2)$', '$(3, 4)$', '$(4, 3)$', '$(2, 3)$'],
+            kunci: 1,
+            pembahasan: '$2(3) + y = 10 \\Rightarrow y = 4$. Jadi $(3, 4)$.'
+          },
+          refleksi: 'Metode mana yang paling mudah bagimu saat menyelesaikan SPLDV: eliminasi atau substitusi?'
+        }
+      ],
+      kuisAkhir: [
+        { id: 'q1', topik: 'Eksponen & Logaritma', soal: 'Hasil dari $3^2 \\times 3^3 : 3^4$ adalah...', opsi: ['$3$', '$9$', '$27$', '$81$'], kunci: 0, pembahasan: '$3^{2+3-4} = 3^1 = 3$.' },
+        { id: 'q2', topik: 'Fungsi Kuadrat', soal: 'Grafik fungsi kuadrat $f(x) = -2x^2 + 4x + 6$ akan terbuka ke...', opsi: ['Kanan', 'Kiri', 'Atas', 'Bawah'], kunci: 3, pembahasan: 'Karena $a = -2 < 0$, parabola terbuka ke bawah.' },
+        { id: 'q3', topik: 'Trigonometri', soal: 'Pada segitiga siku-siku, perbandingan sisi depan sudut dengan sisi miring disebut...', opsi: ['Sinus', 'Cosinus', 'Tangen', 'Secan'], kunci: 0, pembahasan: 'Definisi Sinus ($\\sin\\theta$) $= \\frac{\\text{Depan}}{\\text{Miring}}$.' },
+        { id: 'q4', topik: 'Statistika', soal: 'Rata-rata (mean) dari data $6, 8, 7, 9, 10$ adalah...', opsi: ['$7$', '$8$', '$8,5$', '$9$'], kunci: 1, pembahasan: '$\\bar{x} = \\frac{40}{5} = 8$.' },
+        { id: 'q5', topik: 'Barisan & Deret', soal: 'Diketahui barisan aritmetika $4, 8, 12, 16, \\dots$ Suku ke-7 adalah...', opsi: ['$24$', '$26$', '$28$', '$32$'], kunci: 2, pembahasan: '$U_7 = 4 + 6(4) = 28$.' },
+        { id: 'q6', topik: 'SPLDV', soal: 'Jika $x + y = 12$ dan $x - y = 4$, maka nilai $x$ adalah...', opsi: ['$4$', '$6$', '$8$', '$10$'], kunci: 2, pembahasan: 'Jumlahkan: $2x = 16 \\Rightarrow x = 8$.' }
+      ]
+    };
+
+    const DEFAULT_PROGRESS = {
+      completedMateri: [],
+      lkpdAnswers: {},
+      miniQuizScores: {},
+      proyekChecklist: [false, false, false, false],
+      kuisAkhirScore: null,
+      kuisAkhirAnswers: {},
+      refleksi: { dipahami: '', sulit: '', budaya: '', manfaat: '' },
+      namaSiswa: ''
+    };
+
+    let appData = loadData();
+    let userProgress = loadProgress();
+    let currentRoute = 'beranda';
+    let selectedMateriId = null;
+    let currentStep = 0;
+    let mobileDrawerOpen = false;
+
+    const MENU_ITEMS = [
+      { id: 'beranda', label: 'Beranda', icon: '🏠' },
+      { id: 'panduan', label: 'Panduan', icon: '🧭' },
+      { id: 'materi', label: 'Materi X', icon: '📘' },
+      { id: 'etno', label: 'Etno & Budaya', icon: '🏺' },
+      { id: 'nilai', label: 'Nilai Kehidupan', icon: '✨' },
+      { id: 'steam', label: 'STEAM', icon: '🔬' },
+      { id: 'inklusi', label: 'Inklusi', icon: '♿' },
+      { id: 'proyek', label: 'Proyek Pinisi', icon: '⛵' },
+      { id: 'kuis', label: 'Kuis Akhir', icon: '📝' },
+      { id: 'refleksi', label: 'Refleksi & Sertifikat', icon: '🎓' }
+    ];
+
+    const STEPS_LABEL = ['Eksplorasi', 'Materi', 'Contoh', 'Praktik (LKPD)', 'Kuis Topik', 'Refleksi', 'Evaluasi'];
+
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY + '_content');
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveData() {
+      try { localStorage.setItem(STORAGE_KEY + '_content', JSON.stringify(appData)); } catch (e) {}
+    }
+
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY + '_progress');
+        if (saved) return { ...DEFAULT_PROGRESS, ...JSON.parse(saved) };
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_PROGRESS));
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY + '_progress', JSON.stringify(userProgress));
+        updateSidebarProgress();
+      } catch (e) {}
+    }
+
+    function calculateOverallProgress() {
+      const materiPart = (userProgress.completedMateri.length / (appData.materi.length || 6)) * 60;
+      const quizPart = userProgress.kuisAkhirScore !== null ? 25 : 0;
+      const refFilled = userProgress.refleksi.dipahami.trim().length > 0 ? 15 : 0;
+      return Math.min(100, Math.round(materiPart + quizPart + refFilled));
+    }
+
+    function updateSidebarProgress() {
+      const pct = calculateOverallProgress();
+      const textEl = document.getElementById('sidebar-progress-text');
+      const barEl = document.getElementById('sidebar-progress-bar');
+      if (textEl) textEl.textContent = pct + '%';
+      if (barEl) barEl.style.width = pct + '%';
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const bg = type === 'success' ? 'bg-emeraldDeep text-parchmentCard border-goldBright' :
+                 type === 'warning' ? 'bg-amber-700 text-white border-amber-300' :
+                 'bg-red-800 text-white border-red-300';
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-sm font-medium flex items-center gap-2 fade-in ${bg}`;
+      el.innerHTML = `<span>${type === 'success' ? '✓' : 'ℹ️'}</span><span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s';
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    function toggleMobileDrawer() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('mobile-overlay');
+      mobileDrawerOpen = !mobileDrawerOpen;
+      sidebar.classList.toggle('-translate-x-full', !mobileDrawerOpen);
+      overlay.classList.toggle('hidden', !mobileDrawerOpen);
+    }
+
+    function copyTextToClipboard(text, successMsg = 'Teks berhasil disalin!') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Gagal menyalin teks.', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function navigate(route, materiId = null) {
+      currentRoute = route;
+      if (materiId) {
+        selectedMateriId = materiId;
+        currentStep = 0;
+      } else {
+        selectedMateriId = null;
+        currentStep = 0;
+      }
+      if (mobileDrawerOpen) toggleMobileDrawer();
+      renderNav();
+      renderContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderNav() {
+      const nav = document.getElementById('nav-menu');
+      nav.innerHTML = MENU_ITEMS.map(item => {
+        const active = currentRoute === item.id;
+        return `
+          <button onclick="navigate('${item.id}')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition font-medium text-left ${
+            active
+              ? 'bg-goldWarm/20 text-goldBright border border-goldBright/50 shadow-sm'
+              : 'text-parchment/85 hover:bg-emeraldMid hover:text-white'
+          }">
+            <span class="text-base">${item.icon}</span>
+            <span>${item.label}</span>
+          </button>
+        `;
+      }).join('');
+      updateSidebarProgress();
+    }
+
+    function renderContent() {
+      const container = document.getElementById('app-content');
+      container.classList.remove('fade-in');
+      void container.offsetWidth;
+      container.classList.add('fade-in');
+
+      switch (currentRoute) {
+        case 'beranda': container.innerHTML = viewBeranda(); break;
+        case 'panduan': container.innerHTML = viewPanduan(); break;
+        case 'materi': container.innerHTML = selectedMateriId ? viewMateriDetail(selectedMateriId) : viewMateriList(); break;
+        case 'etno': container.innerHTML = viewEtno(); break;
+        case 'nilai': container.innerHTML = viewNilai(); break;
+        case 'steam': container.innerHTML = viewSteam(); break;
+        case 'inklusi': container.innerHTML = viewInklusi(); break;
+        case 'proyek': container.innerHTML = viewProyek(); break;
+        case 'kuis': container.innerHTML = viewKuisAkhir(); break;
+        case 'refleksi': container.innerHTML = viewRefleksi(); break;
+        case 'guru': container.innerHTML = viewGuru(); break;
+        default: container.innerHTML = viewBeranda();
+      }
+      initExplorerLabIfPresent();
+      renderMathEquations();
+    }
+
+    function renderMathEquations() {
+      const container = document.getElementById('app-content');
+      if (!container || typeof renderMathInElement !== 'function') return;
+      try {
+        renderMathInElement(container, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      } catch (e) {}
+    }
+
+    function viewBeranda() {
+      const id = appData.identitas;
+      const pct = calculateOverallProgress();
+      return `
+        <section class="card-surface corner-ornament bg-parchmentCard border border-goldWarm/40 rounded-3xl p-6 sm:p-10 shadow-sm mb-8">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="space-y-4 max-w-2xl">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emeraldDeep/10 text-emeraldDeep text-xs font-bold tracking-wide uppercase border border-emeraldDeep/20">
+                ✨ ${id.kelasFase} • ${id.mapel}
+              </span>
+              <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-emeraldDeep leading-tight">${id.namaMedia}</h1>
+              <p class="text-base sm:text-lg text-emeraldMid font-medium italic">"${id.subSlogan}"</p>
+              <p class="text-sm sm:text-base text-muted text-gray-700 leading-relaxed">${id.slogan}.</p>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button onclick="navigate('materi')" class="px-6 py-3 rounded-xl bg-emeraldDeep text-parchmentCard font-semibold hover:bg-emeraldMid transition shadow">Mulai Belajar Materi →</button>
+                <button onclick="navigate('panduan')" class="px-6 py-3 rounded-xl border-2 border-goldWarm text-emeraldDeep font-semibold hover:bg-goldWarm/10 transition">Lihat Panduan</button>
+              </div>
+            </div>
+            <div class="bg-emeraldDeep text-parchmentCard rounded-2xl p-6 md:w-80 shrink-0 shadow-md border border-goldWarm/40 space-y-4">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-goldBright font-semibold">Penyusun / Guru</p>
+                <p class="font-serif font-bold text-lg leading-snug mt-0.5">${id.namaGuru}</p>
+                <p class="text-xs text-parchment/80 mt-0.5">${id.institusi}</p>
+              </div>
+              <div class="border-t border-goldWarm/30 pt-4">
+                <div class="flex justify-between text-xs mb-1.5"><span>Progres Belajarmu</span><span class="font-bold text-goldBright">${pct}%</span></div>
+                <div class="w-full h-2.5 bg-emeraldMid rounded-full overflow-hidden">
+                  <div class="h-full bg-goldBright transition-all duration-500" style="width:${pct}%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid md:grid-cols-2 gap-6">
+          <div class="card-surface bg-parchmentCard border border-goldWarm/30 rounded-2xl p-6 shadow-sm">
+            <h2 class="font-serif text-xl font-bold text-emeraldDeep mb-4">🎯 Tujuan Pembelajaran</h2>
+            <ul class="space-y-3 text-sm text-gray-700 text-muted">
+              ${id.tujuanUmum.map((t, i) => `<li class="flex items-start gap-3"><span class="w-6 h-6 rounded-full bg-emeraldDeep text-goldBright text-xs font-bold flex items-center justify-center shrink-0">${i + 1}</span><span>${t}</span></li>`).join('')}
+            </ul>
+          </div>
+          <div class="card-surface bg-parchmentCard border border-goldWarm/30 rounded-2xl p-6 shadow-sm">
+            <h2 class="font-serif text-xl font-bold text-emeraldDeep mb-4">📚 6 Topik Matematika Kelas X</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${appData.materi.map(m => {
+                const done = userProgress.completedMateri.includes(m.id);
+                return `<button onclick="navigate('materi', '${m.id}')" class="flex items-center justify-between p-3 rounded-xl border border-goldWarm/30 bg-parchment/60 hover:bg-emeraldDeep hover:text-parchmentCard transition text-left"><span class="text-xs font-bold">${m.ikon} ${m.nomor}. ${m.judul}</span><span>${done ? '✓' : '→'}</span></button>`;
+              }).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function viewPanduan() {
+      const steps = [
+        ['01', 'Eksplorasi & Lab', 'Amati konteks budaya Nusantara dan coba simulasi interaktif.'],
+        ['02', 'Materi & Video', 'Pelajari penjelasan konsep, tabel sifat, dan video kanal m4th-lab.'],
+        ['03', 'Contoh Soal', 'Latihan bertahap dengan pembahasan langkah demi langkah.'],
+        ['04', 'Praktik LKPD', 'Tulis jawaban LKPD digital dan simpan ke perangkat.'],
+        ['05', 'Kuis & Refleksi', 'Uji pemahaman lewat kuis topik, kuis akhir, dan cetak sertifikat.']
+      ];
+      return `
+        <h1 class="font-serif text-3xl font-bold text-emeraldDeep mb-5">Panduan Penggunaan</h1>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          ${steps.map(([no, t, d]) => `<div class="card-surface bg-parchmentCard border border-goldWarm/30 rounded-2xl p-6 shadow-sm"><span class="w-10 h-10 rounded-xl bg-emeraldDeep text-goldBright font-serif font-bold text-lg flex items-center justify-center mb-3">${no}</span><h3 class="font-bold text-emeraldDeep mb-1">${t}</h3><p class="text-sm text-muted text-gray-700">${d}</p></div>`).join('')}
+        </div>
+      `;
+    }
+
+    function viewMateriList() {
+      return `
+        <div class="mb-6">
+          <h1 class="font-serif text-3xl font-bold text-emeraldDeep">Materi Matematika Kelas X</h1>
+          <p class="text-sm text-muted text-gray-600 mt-1">Semua topik menggunakan video pembelajaran dari kanal <strong>m4th-lab</strong>.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          ${appData.materi.map(m => {
+            const done = userProgress.completedMateri.includes(m.id);
+            return `
+              <div class="card-surface bg-parchmentCard border border-goldWarm/40 rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-3xl">${m.ikon}</span>
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-full ${done ? 'bg-emerald-100 text-emerald-800' : 'bg-goldWarm/20 text-emeraldDeep'}">${done ? '✓ Selesai' : 'Topik ' + m.nomor}</span>
+                  </div>
+                  <h3 class="font-serif text-xl font-bold text-emeraldDeep mb-2">${m.judul}</h3>
+                  <p class="text-sm text-muted text-gray-700">${m.ringkasan}</p>
+                </div>
+                <button onclick="navigate('materi', '${m.id}')" class="w-full py-2.5 rounded-xl bg-emeraldDeep text-parchmentCard text-sm font-semibold hover:bg-emeraldMid transition">${done ? 'Pelajari Ulang' : 'Mulai Topik →'}</button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function viewMateriDetail(id) {
+      const m = appData.materi.find(x => x.id === id);
+      if (!m) return viewMateriList();
+      const isDone = userProgress.completedMateri.includes(m.id);
+      const lkpdVal = userProgress.lkpdAnswers[m.id] || '';
+      const miniScore = userProgress.miniQuizScores[m.id];
+
+      let bodyHtml = '';
+      if (currentStep === 0) {
+        bodyHtml = `
+          <div class="space-y-5">
+            <span class="inline-block px-3 py-1 rounded-full bg-goldWarm/20 text-emeraldDeep text-xs font-bold">Tahap 1: Eksplorasi Budaya & Simulasi Interaktif</span>
+            <h3 class="font-serif text-2xl font-bold text-emeraldDeep">Mengamati Konteks Nusantara</h3>
+            <p class="text-sm sm:text-base leading-relaxed text-gray-700 text-muted">${m.eksplorasi}</p>
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-900"><strong>💡 Pemantik:</strong> ${m.pemantik}</div>
+            <div class="p-5 rounded-2xl bg-parchment border-2 border-goldWarm/50">${renderExplorerLab(m.id)}</div>
+          </div>
+        `;
+      } else if (currentStep === 1) {
+        const ytId = m.videoId || (m.videoUrl.match(/(?:embed\/|v=|youtu\.be\/)([A-Za-z0-9_-]{11})/) || [])[1] || '';
+        const embedSrc = ytId ? `https://www.youtube.com/embed/${ytId}` : m.videoUrl;
+        const watchUrl = ytId ? `https://www.youtube.com/watch?v=${ytId}` : m.videoUrl;
+        bodyHtml = `
+          <div class="space-y-5">
+            <span class="inline-block px-3 py-1 rounded-full bg-goldWarm/20 text-emeraldDeep text-xs font-bold">Tahap 2: Materi, Rumus & Video</span>
+            <h3 class="font-serif text-2xl font-bold text-emeraldDeep">Penjelasan Konsep Lengkap</h3>
+            <div class="text-sm leading-relaxed text-gray-800 text-muted">${m.pengertianHtml}</div>
+            <div class="p-4 rounded-xl bg-parchmentAlt border border-goldWarm/40 text-sm"><strong class="text-emeraldDeep">🏺 Etnomatematika:</strong> ${m.etnoKaitan}</div>
+            <div class="p-4 rounded-xl bg-emeraldDeep text-goldBright font-mono text-xs sm:text-sm text-center">${m.rumusRingkas}</div>
+            <div class="p-4 rounded-2xl bg-parchmentAlt/60 border border-goldWarm/40 space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                  <h4 class="font-bold text-emeraldDeep text-sm">🎬 Video Pembelajaran (${m.videoChannel || 'm4th-lab'})</h4>
+                  <p class="text-xs font-semibold text-gray-800 mt-0.5">${m.videoTitle}</p>
+                </div>
+                <a href="${watchUrl}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-bold hover:bg-red-700 transition">▶ Buka di YouTube</a>
+              </div>
+              <div class="aspect-video w-full rounded-2xl overflow-hidden border border-goldWarm/40 bg-black">
+                <iframe src="${embedSrc}" class="w-full h-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="${m.videoTitle}"></iframe>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (currentStep === 2) {
+        bodyHtml = `
+          <div class="space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-goldWarm/20 text-emeraldDeep text-xs font-bold">Tahap 3: Contoh Soal Step-by-Step</span>
+            ${m.contohList.map((c, ci) => `
+              <div class="p-5 rounded-2xl bg-parchment border border-goldWarm/40 space-y-3">
+                <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emeraldDeep text-goldBright">${c.label}</span>
+                <p class="text-sm sm:text-base font-semibold text-emeraldDeep">${c.soal}</p>
+                <button type="button" onclick="togglePembahasan('${m.id}-${ci}')" class="px-4 py-2 rounded-xl border border-goldWarm text-emeraldDeep text-xs font-bold hover:bg-goldWarm/15 transition">👁️ Tampilkan / Sembunyikan Pembahasan</button>
+                <div id="pembahasan-${m.id}-${ci}" class="${ci === 0 ? '' : 'hidden'} p-4 rounded-xl bg-white border border-emeraldDeep/15 text-xs sm:text-sm whitespace-pre-line text-gray-800">${c.pembahasan}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (currentStep === 3) {
+        bodyHtml = `
+          <div class="space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-goldWarm/20 text-emeraldDeep text-xs font-bold">Tahap 4: Praktik (LKPD Digital)</span>
+            <p class="text-sm sm:text-base text-gray-700 text-muted">${m.lkpdPertanyaan}</p>
+            <textarea id="lkpd-input-${m.id}" rows="5" class="w-full p-4 rounded-xl border border-goldWarm/50 bg-white text-gray-800 text-sm">${lkpdVal}</textarea>
+            <button onclick="saveLKPD('${m.id}')" class="px-5 py-2.5 rounded-xl bg-emeraldDeep text-parchmentCard text-sm font-semibold">💾 Simpan Jawaban LKPD</button>
+          </div>
+        `;
+      } else if (currentStep === 4) {
+        bodyHtml = `
+          <div class="space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-goldWarm/20 text-emeraldDeep text-xs font-bold">Tahap 5: Kuis Topik</span>
+            <p class="text-sm sm:text-base font-medium">${m.kuis.soal}</p>
+            <div class="space-y-2.5">
+              ${m.kuis.opsi.map((op, i) => `<label class="flex items-center gap-3 p-3.5 rounded-xl border border-goldWarm/40 bg-parchment/50 cursor-pointer"><input type="radio" name="mini-quiz-${m.id}" value="${i}" class="accent-emeraldDeep w-4 h-4"><span class="text-sm font-medium">${String.fromCharCode(65 + i)}. ${op}</span></label>`).join('')}
+            </div>
+            <button onclick="checkMiniQuiz('${m.id}')" class="px-5 py-2.5 rounded-xl bg-goldWarm text-emeraldDeep font-bold text-sm">Periksa Jawaban</button>
+            <div id="mini-quiz-feedback-${m.id}" class="${miniScore !== undefined ? '' : 'hidden'} p-4 rounded-xl text-sm">${miniScore !== undefined ? `Skor terakhir: <strong>${miniScore}/100</strong>` : ''}</div>
+          </div>
+        `;
+      } else if (currentStep === 5) {
+        bodyHtml = `<div class="space-y-3"><span class="inline-block px-3 py-1 rounded-full bg-goldWarm/20 text-emeraldDeep text-xs font-bold">Tahap 6: Refleksi</span><p class="text-base">${m.refleksi}</p></div>`;
+      } else {
+        bodyHtml = `
+          <div class="space-y-4 text-center py-4">
+            <div class="text-5xl">${isDone ? '🏆' : '🎯'}</div>
+            <h3 class="font-serif text-2xl font-bold text-emeraldDeep">${isDone ? 'Topik Ini Telah Selesai' : 'Tandai Topik Selesai'}</h3>
+            <button onclick="toggleMateriDone('${m.id}')" class="px-6 py-3 rounded-xl font-bold text-sm ${isDone ? 'bg-gray-200 text-gray-700' : 'bg-emeraldDeep text-parchmentCard'}">${isDone ? '✓ Sudah Selesai (Batalkan)' : '✓ Tandai Topik Ini Selesai'}</button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="mb-4 flex items-center justify-between flex-wrap gap-2">
+          <button onclick="navigate('materi')" class="text-sm font-semibold text-emeraldDeep hover:underline">← Kembali ke Daftar Materi</button>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-emeraldDeep text-goldBright">${m.nomor}. ${m.judul}</span>
+        </div>
+        <div class="flex overflow-x-auto gap-2 pb-3 mb-5">
+          ${STEPS_LABEL.map((lbl, idx) => `<button onclick="setMateriStep(${idx})" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border ${currentStep === idx ? 'bg-emeraldDeep text-goldBright border-goldBright' : 'bg-parchmentCard text-emeraldDeep border-goldWarm/30'}">${idx + 1}. ${lbl}</button>`).join('')}
+        </div>
+        <div class="card-surface bg-parchmentCard border border-goldWarm/40 rounded-3xl p-6 sm:p-8 shadow-sm min-h-[280px]">${bodyHtml}</div>
+        <div class="flex items-center justify-between mt-6">
+          <button onclick="setMateriStep(${currentStep - 1})" ${currentStep === 0 ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl border border-goldWarm text-emeraldDeep font-semibold text-sm disabled:opacity-40">← Sebelumnya</button>
+          <span class="text-xs text-gray-500">Tahap ${currentStep + 1} dari 7</span>
+          <button onclick="setMateriStep(${currentStep + 1})" ${currentStep === 6 ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl bg-emeraldDeep text-parchmentCard font-semibold text-sm disabled:opacity-40">Selanjutnya →</button>
+        </div>
+      `;
+    }
+
+    function setMateriStep(idx) {
+      if (idx < 0 || idx > 6) return;
+      currentStep = idx;
+      renderContent();
+    }
+
+    function saveLKPD(id) {
+      userProgress.lkpdAnswers[id] = document.getElementById('lkpd-input-' + id).value;
+      saveProgress();
+      showToast('Jawaban LKPD berhasil disimpan!');
+    }
+
+    function checkMiniQuiz(id) {
+      const m = appData.materi.find(x => x.id === id);
+      const selected = document.querySelector(`input[name="mini-quiz-${id}"]:checked`);
+      if (!selected) return showToast('Pilih salah satu jawaban terlebih dahulu.', 'warning');
+      const isRight = parseInt(selected.value, 10) === m.kuis.kunci;
+      userProgress.miniQuizScores[id] = isRight ? 100 : 0;
+      saveProgress();
+      const fb = document.getElementById('mini-quiz-feedback-' + id);
+      fb.classList.remove('hidden');
+      fb.className = `p-4 rounded-xl text-sm border ${isRight ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-red-50 border-red-300 text-red-900'}`;
+      fb.innerHTML = `<strong>${isRight ? '🎉 Benar!' : '❌ Kurang Tepat.'}</strong> ${m.kuis.pembahasan}`;
+      renderMathEquations();
+    }
+
+    function toggleMateriDone(id) {
+      const idx = userProgress.completedMateri.indexOf(id);
+      if (idx >= 0) userProgress.completedMateri.splice(idx, 1);
+      else userProgress.completedMateri.push(id);
+      saveProgress();
+      renderContent();
+    }
+
+    function togglePembahasan(key) {
+      const el = document.getElementById('pembahasan-' + key);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function renderExplorerLab(materiId) {
+      if (materiId === 'eksponen') {
+        return `<div class="space-y-3 text-xs"><div class="grid sm:grid-cols-2 gap-4"><div><label class="font-bold text-emeraldDeep block mb-1">Basis (a): <span id="exp-a-val">2</span></label><input id="exp-a" type="range" min="1" max="5" value="2" oninput="updateExpLab()" class="w-full accent-emeraldDeep"></div><div><label class="font-bold text-emeraldDeep block mb-1">Pangkat (n): <span id="exp-n-val">3</span></label><input id="exp-n" type="range" min="0" max="8" value="3" oninput="updateExpLab()" class="w-full accent-emeraldDeep"></div></div><div id="exp-output" class="p-4 rounded-xl bg-white border border-goldWarm/30 text-center"></div></div>`;
+      }
+      if (materiId === 'kuadrat') {
+        return `<div class="space-y-3 text-xs"><div class="grid grid-cols-3 gap-3"><div><label class="font-bold text-emeraldDeep block mb-1">a: <span id="q-a-val">1</span></label><input id="q-a" type="range" min="-2" max="2" step="0.5" value="1" oninput="updateQuadLab()" class="w-full accent-emeraldDeep"></div><div><label class="font-bold text-emeraldDeep block mb-1">b: <span id="q-b-val">0</span></label><input id="q-b" type="range" min="-4" max="4" step="1" value="0" oninput="updateQuadLab()" class="w-full accent-emeraldDeep"></div><div><label class="font-bold text-emeraldDeep block mb-1">c: <span id="q-c-val">-2</span></label><input id="q-c" type="range" min="-4" max="4" step="1" value="-2" oninput="updateQuadLab()" class="w-full accent-emeraldDeep"></div></div><div id="quad-info" class="text-xs font-semibold text-emeraldDeep text-center bg-white p-2 rounded-lg"></div><div class="bg-white rounded-xl p-2 flex justify-center"><svg id="quad-svg" viewBox="0 0 260 180" class="w-full max-w-xs h-44"></svg></div></div>`;
+      }
+      if (materiId === 'trigonometri') {
+        return `<div class="space-y-3 text-xs"><label class="font-bold text-emeraldDeep block mb-1">Sudut Elevasi (θ): <span id="trig-deg-val">45</span>°</label><input id="trig-deg" type="range" min="15" max="75" value="45" oninput="updateTrigLab()" class="w-full accent-emeraldDeep"><div class="grid sm:grid-cols-2 gap-4 items-center"><div class="bg-white rounded-xl p-2 flex justify-center"><svg id="trig-svg" viewBox="0 0 220 150" class="w-full max-w-[220px] h-36"></svg></div><div id="trig-out" class="p-3 rounded-xl bg-white border border-goldWarm/30 space-y-1"></div></div></div>`;
+      }
+      if (materiId === 'statistika') {
+        return `<div class="space-y-3 text-xs"><div class="flex gap-2"><input id="stat-input" type="text" value="4, 6, 5, 6, 9" class="flex-1 p-2.5 rounded-xl border border-goldWarm/40 bg-white text-sm"><button type="button" onclick="updateStatLab()" class="px-4 py-2 rounded-xl bg-emeraldDeep text-goldBright font-bold">Hitung</button></div><div id="stat-out" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center"></div></div>`;
+      }
+      if (materiId === 'barisan') {
+        return `<div class="space-y-3 text-xs"><div class="grid grid-cols-3 gap-2"><input id="bar-a" type="number" value="2" oninput="updateBarLab()" class="p-2 rounded-lg border bg-white"><input id="bar-b" type="number" value="3" oninput="updateBarLab()" class="p-2 rounded-lg border bg-white"><input id="bar-n" type="number" min="1" max="15" value="6" oninput="updateBarLab()" class="p-2 rounded-lg border bg-white"></div><div id="bar-out" class="p-3 rounded-xl bg-white border border-goldWarm/30 space-y-1"></div></div>`;
+      }
+      return `<div class="space-y-3 text-xs"><div class="grid sm:grid-cols-2 gap-3"><div><label class="font-bold text-emeraldDeep block mb-1">Harga Beras (x): Rp<span id="sp-x-val">15.000</span></label><input id="sp-x" type="range" min="10000" max="20000" step="1000" value="15000" oninput="updateSpldvLab()" class="w-full accent-emeraldDeep"></div><div><label class="font-bold text-emeraldDeep block mb-1">Harga Gula (y): Rp<span id="sp-y-val">15.000</span></label><input id="sp-y" type="range" min="10000" max="20000" step="1000" value="15000" oninput="updateSpldvLab()" class="w-full accent-emeraldDeep"></div></div><div id="sp-out" class="p-3 rounded-xl bg-white border border-goldWarm/30 space-y-1"></div></div>`;
+    }
+
+    function updateExpLab() {
+      const a = parseInt(document.getElementById('exp-a')?.value || 2, 10);
+      const n = parseInt(document.getElementById('exp-n')?.value || 3, 10);
+      const out = document.getElementById('exp-output');
+      if (!out) return;
+      document.getElementById('exp-a-val').textContent = a;
+      document.getElementById('exp-n-val').textContent = n;
+      const val = Math.pow(a, n);
+      out.innerHTML = `<div class="text-2xl font-serif font-bold text-emeraldDeep">${a}<sup>${n}</sup> = ${val.toLocaleString('id-ID')}</div><div class="text-xs text-gray-600 mt-1">${a > 1 ? `Bentuk Logaritma: ${a}log ${val} = ${n}` : 'Basis 1 tidak dipakai pada logaritma'}</div>`;
+    }
+
+    function updateQuadLab() {
+      let a = parseFloat(document.getElementById('q-a')?.value || 1);
+      if (a === 0) a = 0.5;
+      const b = parseFloat(document.getElementById('q-b')?.value || 0);
+      const c = parseFloat(document.getElementById('q-c')?.value || -2);
+      const svg = document.getElementById('quad-svg');
+      const info = document.getElementById('quad-info');
+      if (!svg || !info) return;
+      document.getElementById('q-a-val').textContent = a;
+      document.getElementById('q-b-val').textContent = b;
+      document.getElementById('q-c-val').textContent = c;
+      const xp = (-b / (2 * a)).toFixed(2);
+      const yp = (a * xp * xp + b * xp + c).toFixed(2);
+      info.innerHTML = `Puncak: (${xp}, ${yp}) • Terbuka ke <strong>${a > 0 ? 'ATAS' : 'BAWAH'}</strong>`;
+      let pts = [];
+      for (let x = -5; x <= 5; x += 0.25) {
+        const y = a * x * x + b * x + c;
+        const sx = 130 + x * 22;
+        const sy = 90 - y * 14;
+        if (sy > -20 && sy < 200) pts.push(`${sx.toFixed(1)},${sy.toFixed(1)}`);
+      }
+      svg.innerHTML = `<line x1="0" y1="90" x2="260" y2="90" stroke="#cbd5e1"/><line x1="130" y1="0" x2="130" y2="180" stroke="#cbd5e1"/><polyline fill="none" stroke="#143d2b" stroke-width="2.5" points="${pts.join(' ')}"/><circle cx="${130 + xp * 22}" cy="${90 - yp * 14}" r="4.5" fill="#c49a45"/>`;
+    }
+
+    function updateTrigLab() {
+      const deg = parseInt(document.getElementById('trig-deg')?.value || 45, 10);
+      const rad = deg * Math.PI / 180;
+      const svg = document.getElementById('trig-svg');
+      const out = document.getElementById('trig-out');
+      if (!svg || !out) return;
+      document.getElementById('trig-deg-val').textContent = deg;
+      const hyp = 110, dx = hyp * Math.cos(rad), dy = hyp * Math.sin(rad);
+      svg.innerHTML = `<polygon points="40,130 ${40 + dx},130 ${40 + dx},${130 - dy}" fill="rgba(196,154,69,0.2)" stroke="#143d2b" stroke-width="2"/><text x="58" y="124" font-size="11" fill="#143d2b" font-weight="bold">${deg}°</text>`;
+      out.innerHTML = `<div>sin ${deg}° = <strong>${Math.sin(rad).toFixed(3)}</strong></div><div>cos ${deg}° = <strong>${Math.cos(rad).toFixed(3)}</strong></div><div>tan ${deg}° = <strong>${Math.tan(rad).toFixed(3)}</strong></div>`;
+    }
+
+    function updateStatLab() {
+      const nums = (document.getElementById('stat-input')?.value || '').split(',').map(s => parseFloat(s.trim())).filter(n => !isNaN(n));
+      const out = document.getElementById('stat-out');
+      if (!out || !nums.length) return;
+      const sorted = [...nums].sort((a, b) => a - b);
+      const mean = (sorted.reduce((a, b) => a + b, 0) / sorted.length).toFixed(2);
+      const mid = Math.floor(sorted.length / 2);
+      const median = sorted.length % 2 === 0 ? ((sorted[mid - 1] + sorted[mid]) / 2).toFixed(2) : sorted[mid];
+      const freq = {};
+      sorted.forEach(n => freq[n] = (freq[n] || 0) + 1);
+      const maxF = Math.max(...Object.values(freq));
+      const modus = maxF === 1 ? 'Tidak ada' : Object.keys(freq).filter(k => freq[k] === maxF).join(', ');
+      out.innerHTML = `<div class="p-2 rounded-xl bg-white border">Mean: <strong>${mean}</strong></div><div class="p-2 rounded-xl bg-white border">Median: <strong>${median}</strong></div><div class="p-2 rounded-xl bg-white border">Modus: <strong>${modus}</strong></div><div class="p-2 rounded-xl bg-white border">n = <strong>${sorted.length}</strong></div>`;
+    }
+
+    function updateBarLab() {
+      const a = parseFloat(document.getElementById('bar-a')?.value || 2);
+      const b = parseFloat(document.getElementById('bar-b')?.value || 3);
+      const n = Math.max(1, Math.min(20, parseInt(document.getElementById('bar-n')?.value || 6, 10)));
+      const out = document.getElementById('bar-out');
+      if (!out) return;
+      const terms = Array.from({ length: n }, (_, i) => a + i * b);
+      const un = a + (n - 1) * b;
+      const sn = (n / 2) * (a + un);
+      out.innerHTML = `<div>Barisan: ${terms.join(', ')}</div><div>U<sub>${n}</sub> = <strong>${un}</strong> | S<sub>${n}</sub> = <strong>${sn}</strong></div>`;
+    }
+
+    function updateSpldvLab() {
+      const x = parseInt(document.getElementById('sp-x')?.value || 15000, 10);
+      const y = parseInt(document.getElementById('sp-y')?.value || 15000, 10);
+      const out = document.getElementById('sp-out');
+      if (!out) return;
+      document.getElementById('sp-x-val').textContent = x.toLocaleString('id-ID');
+      document.getElementById('sp-y-val').textContent = y.toLocaleString('id-ID');
+      const sari = 2 * x + y, budi = x + y;
+      out.innerHTML = `<div>Sari (2x+y): Rp${sari.toLocaleString('id-ID')} ${sari === 45000 ? '✅' : ''}</div><div>Budi (x+y): Rp${budi.toLocaleString('id-ID')} ${budi === 30000 ? '✅' : ''}</div>`;
+    }
+
+    function initExplorerLabIfPresent() {
+      if (currentRoute === 'materi' && selectedMateriId && currentStep === 0) {
+        setTimeout(() => {
+          if (selectedMateriId === 'eksponen') updateExpLab();
+          if (selectedMateriId === 'kuadrat') updateQuadLab();
+          if (selectedMateriId === 'trigonometri') updateTrigLab();
+          if (selectedMateriId === 'statistika') updateStatLab();
+          if (selectedMateriId === 'barisan') updateBarLab();
+          if (selectedMateriId === 'spldv') updateSpldvLab();
+        }, 30);
+      }
+    }
+
+    function viewEtno() {
+      const items = [
+        ['🏛️', 'Arsitektur Tradisional', 'Geometri, simetri, dan lengkungan atap Nusantara.'],
+        ['🧵', 'Kerajinan & Motif', 'Pola berulang, refleksi, dan barisan pada batik/tenun.'],
+        ['🧺', 'Pasar Tradisional', 'Transaksi jual beli (SPLDV) dan pengolahan data (Statistika).'],
+        ['⛵', 'Pelayaran Pinisi', 'Sudut elevasi layar dan navigasi (Trigonometri).']
+      ];
+      return `<h1 class="font-serif text-3xl font-bold text-emeraldDeep mb-5">Etno & Budaya Nusantara</h1><div class="grid sm:grid-cols-2 gap-5">${items.map(([i, t, d]) => `<div class="card-surface bg-parchmentCard border border-goldWarm/30 rounded-2xl p-6"><div class="text-3xl mb-2">${i}</div><h3 class="font-bold text-emeraldDeep">${t}</h3><p class="text-sm text-muted text-gray-700 mt-1">${d}</p></div>`).join('')}</div>`;
+    }
+
+    function viewNilai() {
+      const nilai = [
+        ['Birrul Walidain', 'Berbakti dan menghormati orang tua sebagai kunci keberkahan ilmu.'],
+        ['Taqdimul Awlad', 'Perhatian terhadap pendidikan dan pembinaan generasi muda.'],
+        ['Khaira Ummah', 'Menjadi generasi terbaik yang memberi manfaat bagi masyarakat.']
+      ];
+      return `<h1 class="font-serif text-3xl font-bold text-emeraldDeep mb-5">Integrasi Nilai Kehidupan</h1><div class="grid md:grid-cols-3 gap-5">${nilai.map(([t, d]) => `<div class="card-surface bg-parchmentCard border border-goldWarm/40 rounded-2xl p-6"><h3 class="font-serif text-xl font-bold text-emeraldDeep mb-2">${t}</h3><p class="text-sm text-muted text-gray-700">${d}</p></div>`).join('')}</div>`;
+    }
+
+    function viewSteam() {
+      return `<h1 class="font-serif text-3xl font-bold text-emeraldDeep mb-5">Pendekatan STEAM</h1><div class="card-surface bg-parchmentCard border border-goldWarm/40 rounded-2xl p-6 text-sm space-y-2"><p><strong>S (Science):</strong> Mengamati fenomena alam & budaya.</p><p><strong>T (Technology):</strong> Web interaktif & video m4th-lab.</p><p><strong>E (Engineering):</strong> Merancang model Pinisi Mini.</p><p><strong>A (Art):</strong> Estetika motif & ornamen Nusantara.</p><p><strong>M (Mathematics):</strong> Pemodelan & perhitungan konsep.</p></div>`;
+    }
+
+    function viewInklusi() {
+      return `<h1 class="font-serif text-3xl font-bold text-emeraldDeep mb-5">Pembelajaran Inklusif</h1><div class="card-surface bg-parchmentCard border border-goldWarm/40 rounded-2xl p-6 space-y-4"><div class="flex flex-wrap gap-2"><button onclick="document.documentElement.style.setProperty('--base-font-size','14px')" class="px-4 py-2 rounded-xl border border-goldWarm text-sm font-semibold">Teks Kecil</button><button onclick="document.documentElement.style.setProperty('--base-font-size','16px')" class="px-4 py-2 rounded-xl border border-goldWarm text-sm font-semibold">Teks Normal</button><button onclick="document.documentElement.style.setProperty('--base-font-size','18px')" class="px-4 py-2 rounded-xl border border-goldWarm text-sm font-semibold">Teks Besar</button></div><button onclick="document.body.classList.toggle('high-contrast')" class="px-5 py-2.5 rounded-xl bg-emeraldDeep text-parchmentCard text-sm font-semibold">🌓 Mode Kontras Tinggi</button></div>`;
+    }
+
+    function viewProyek() {
+      const items = ['Menyiapkan bahan model Pinisi Mini', 'Mengukur sudut layar (Trigonometri)', 'Mencatat ukuran & grafik (Statistika)', 'Mempresentasikan hasil proyek'];
+      return `<h1 class="font-serif text-3xl font-bold text-emeraldDeep mb-5">Proyek: Pinisi Mini</h1><div class="card-surface bg-parchmentCard border border-goldWarm/40 rounded-2xl p-6 space-y-3">${items.map((txt, i) => `<label class="flex items-center gap-3 p-3 rounded-xl bg-parchment border border-goldWarm/30 cursor-pointer"><input type="checkbox" ${userProgress.proyekChecklist[i] ? 'checked' : ''} onchange="toggleProyek(${i})" class="accent-emeraldDeep w-4 h-4"><span class="text-sm font-medium">${txt}</span></label>`).join('')}</div>`;
+    }
+
+    function toggleProyek(i) {
+      userProgress.proyekChecklist[i] = !userProgress.proyekChecklist[i];
+      saveProgress();
+    }
+
+    function viewKuisAkhir() {
+      return `
+        <h1 class="font-serif text-3xl font-bold text-emeraldDeep mb-5">Kuis Akhir (6 Soal)</h1>
+        <div class="space-y-4">
+          ${appData.kuisAkhir.map((q, idx) => `
+            <div class="card-surface bg-parchmentCard border border-goldWarm/40 rounded-2xl p-5 space-y-2.5">
+              <span class="text-xs font-bold text-goldWarm">${q.topik}</span>
+              <p class="font-semibold text-emeraldDeep">${idx + 1}. ${q.soal}</p>
+              <div class="grid sm:grid-cols-2 gap-2">
+                ${q.opsi.map((op, oi) => `<label class="flex items-center gap-2 p-3 rounded-xl border border-goldWarm/30 bg-parchment/50 cursor-pointer text-sm"><input type="radio" name="final-q-${idx}" value="${oi}" ${userProgress.kuisAkhirAnswers[q.id] === oi ? 'checked' : ''} class="accent-emeraldDeep"><span>${String.fromCharCode(65 + oi)}. ${op}</span></label>`).join('')}
+              </div>
+              <div id="final-exp-${idx}" class="${userProgress.kuisAkhirScore !== null ? '' : 'hidden'} text-xs p-3 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200">Pembahasan: ${q.pembahasan}</div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="mt-6 flex items-center gap-4 flex-wrap">
+          <button onclick="submitKuisAkhir()" class="px-6 py-3 rounded-xl bg-emeraldDeep text-parchmentCard font-bold text-sm">Kumpulkan & Hitung Skor</button>
+          ${userProgress.kuisAkhirScore !== null ? `<span class="text-base font-bold text-emeraldDeep">Skor Terakhir: ${userProgress.kuisAkhirScore} / 100</span>` : ''}
+        </div>
+      `;
+    }
+
+    function submitKuisAkhir() {
+      let correct = 0;
+      appData.kuisAkhir.forEach((q, idx) => {
+        const sel = document.querySelector(`input[name="final-q-${idx}"]:checked`);
+        if (sel) {
+          const val = parseInt(sel.value, 10);
+          userProgress.kuisAkhirAnswers[q.id] = val;
+          if (val === q.kunci) correct++;
+        }
+      });
+      userProgress.kuisAkhirScore = Math.round((correct / appData.kuisAkhir.length) * 100);
+      saveProgress();
+      showToast(`Skor Kuis Akhir kamu: ${userProgress.kuisAkhirScore}/100`);
+      renderContent();
+    }
+
+    function viewRefleksi() {
+      const r = userProgress.refleksi;
+      const pct = calculateOverallProgress();
+      return `
+        <h1 class="font-serif text-3xl font-bold text-emeraldDeep mb-5">Refleksi & Sertifikat Belajar</h1>
+        <div class="card-surface bg-parchmentCard border border-goldWarm/40 rounded-2xl p-6 space-y-4 mb-8">
+          <input type="text" value="${userProgress.namaSiswa}" oninput="userProgress.namaSiswa=this.value;saveProgress()" placeholder="Nama lengkap siswa untuk sertifikat..." class="w-full p-3 rounded-xl border border-goldWarm/40 bg-white text-sm">
+          <textarea rows="2" oninput="userProgress.refleksi.dipahami=this.value;saveProgress()" placeholder="Konsep matematika yang sudah dipahami..." class="w-full p-3 rounded-xl border border-goldWarm/40 bg-white text-sm">${r.dipahami}</textarea>
+          <textarea rows="2" oninput="userProgress.refleksi.sulit=this.value;saveProgress()" placeholder="Materi yang masih dianggap sulit..." class="w-full p-3 rounded-xl border border-goldWarm/40 bg-white text-sm">${r.sulit}</textarea>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="copyRefleksi()" class="px-5 py-2.5 rounded-xl border border-goldWarm text-emeraldDeep text-sm font-bold">📋 Salin Refleksi</button>
+            <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-emeraldDeep text-parchmentCard text-sm font-bold">🖨️ Cetak Sertifikat</button>
+          </div>
+        </div>
+        <div id="certificate-print-area" class="card-surface corner-ornament bg-parchmentCard border-4 border-double border-goldWarm rounded-3xl p-8 text-center space-y-3">
+          <p class="text-xs uppercase tracking-widest text-goldWarm font-bold">Sertifikat Penyelesaian Pembelajaran</p>
+          <h2 class="font-serif text-3xl font-bold text-emeraldDeep">${appData.identitas.namaMedia}</h2>
+          <p class="text-sm text-gray-600">Diberikan kepada:</p>
+          <p class="font-serif text-2xl font-bold text-emeraldDeep underline decoration-goldWarm">${userProgress.namaSiswa || 'Peserta Didik Kelas X'}</p>
+          <p class="text-sm text-gray-700">Progres: <strong>${pct}%</strong> • Skor Kuis Akhir: <strong>${userProgress.kuisAkhirScore ?? '-'}</strong></p>
+          <p class="text-xs text-gray-500 pt-2">Guru Pengampu: ${appData.identitas.namaGuru}</p>
+        </div>
+      `;
+    }
+
+    function copyRefleksi() {
+      saveProgress();
+      const txt = `Refleksi ${userProgress.namaSiswa || 'Siswa'}: Dipahami=${userProgress.refleksi.dipahami} | Sulit=${userProgress.refleksi.sulit}`;
+      copyTextToClipboard(txt, 'Refleksi disalin!');
+    }
+
+    function viewGuru() {
+      const id = appData.identitas;
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <h1 class="font-serif text-3xl font-bold text-emeraldDeep">Dashboard Guru</h1>
+          <button onclick="resetDefaultData()" class="px-4 py-2 rounded-xl border border-red-400 text-red-700 text-xs font-bold">↺ Reset Default</button>
+        </div>
+        <div class="card-surface bg-parchmentCard border border-goldWarm/40 rounded-2xl p-6 space-y-4">
+          <input id="g-nama-guru" type="text" value="${id.namaGuru}" class="w-full p-2.5 rounded-xl border bg-white text-sm">
+          <button onclick="saveGuruIdentitas()" class="px-5 py-2.5 rounded-xl bg-emeraldDeep text-parchmentCard text-sm font-bold">Simpan Identitas</button>
+        </div>
+      `;
+    }
+
+    function saveGuruIdentitas() {
+      appData.identitas.namaGuru = document.getElementById('g-nama-guru').value.trim() || appData.identitas.namaGuru;
+      saveData();
+      showToast('Identitas tersimpan!');
+    }
+
+    function resetDefaultData() {
+      appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      saveData();
+      showToast('Data dikembalikan ke default (semua video kanal m4th-lab).');
+      renderContent();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderNav();
+      renderContent();
+      setTimeout(renderMathEquations, 150);
+    });
+  </script>
+</body>
+</html>
